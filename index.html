@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Atendimento N1/N2</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Cabeçalho -->
+        <header class="header mb-4">
+            <div class="Cabecalho">
+                <img class="logozelo" src="https://blog.grupozelo.com/wp-content/uploads/2023/09/cropped-Design-sem-nome-12-1140x601.png" alt="Logo Zelo" />
+                <h1 class="text-center">Sistema de Atendimento N1/N2</h1>
+                <img class="login" src="https://cdn-icons-png.flaticon.com/512/9203/9203764.png" alt="Ícone de Login" />
+            </div>
+    
+            <div class="d-flex justify-content-center gap-3 mt-3">
+                <button id="btnN1" class="btn btn-primary">Tela N1</button>
+                <button id="btnN2" class="btn btn-success">Tela N2</button>
+            </div>
+        </header>
+        
+        <!-- Tela N1 - Formulário -->
+        <div id="n1Screen">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3>Novo Atendimento (N1)</h3>
+                </div>
+                <div class="card-body form-container">
+                    <form id="atendimentoForm">
+                        <div class="row g-3">
+                            <!-- INSCRIÇÃO -->
+                            <div class="col-md-12">
+                                <fieldset class="dados-container">
+                                    <legend class="dados-titulo">INSCRIÇÃO</legend>
+                                    <div class="form-group">
+                                        <label for="inscricao" class="form-label">Nº Inscrição *</label>
+                                        <input type="text" class="form-control" id="inscricao" name="inscricao" required>
+                                    </div>
+                                </fieldset>
+                            </div>
+
+                            <!-- TITULAR -->
+                            <div class="col-md-6">
+                                <fieldset class="dados-container">
+                                    <legend class="dados-titulo">TITULAR</legend>
+                                    <div class="form-group">
+                                        <label for="nomeTitular">Nome do Titular *</label>
+                                        <input type="text" class="form-control" id="nomeTitular" name="nomeTitular" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cpfTitular">CPF Titular *</label>
+                                        <input type="text" class="form-control" id="cpfTitular" name="cpfTitular" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="planoTitular">Plano *</label>
+                                        <select class="form-select" id="planoTitular" name="plano" required>
+                                            <option value="" selected disabled>Selecione</option>
+                                            <option value="B2C">B2C</option>
+                                            <option value="PRIME">PRIME</option>
+                                            <option value="B2B">B2B</option>
+                                            <option value="VIP">EUROP</option>
+                                            <option value="PLUS">MAWDY</option>
+                                            <option value="EMPRESARIAL">FACIL ASSIST</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="parcelasVencidas" name="parcelasVencidas">
+                                        <label class="form-check-label" for="parcelasVencidas">Parcelas Vencidas</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="carencia" name="carencia">
+                                        <label class="form-check-label" for="carencia">Carência</label>
+                                    </div>
+                                </fieldset>
+                            </div>
+
+                            <!-- FALECIDO -->
+                            <div class="col-md-6">
+                                <fieldset class="dados-container">
+                                    <legend class="dados-titulo">FALECIDO</legend>
+                                    <div class="form-group">
+                                        <label for="nomeFalecido">Nome do Falecido *</label>
+                                        <input type="text" class="form-control" id="nomeFalecido" name="nomeFalecido" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="localFalecimento">Local do Falecimento *</label>
+                                        <input type="text" class="form-control" id="localFalecimento" name="localFalecimento" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="grauParentesco">Grau de Parentesco</label>
+                                        <input type="text" class="form-control" id="grauParentesco" name="grauParentesco">
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="possuiTraslado" name="possuiTraslado">
+                                        <label class="form-check-label" for="possuiTraslado">Possui Traslado</label>
+                                    </div>
+                                </fieldset>
+                            </div>
+
+                            <!-- DECLARANTE -->
+                            <div class="col-md-6">
+                                <fieldset class="dados-container">
+                                    <legend class="dados-titulo">DECLARANTE</legend>
+                                    <div class="form-group">
+                                        <label for="nomeDeclarante">Nome do Declarante *</label>
+                                        <input type="text" class="form-control" id="nomeDeclarante" name="nomeDeclarante" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cpfDeclarante">CPF Declarante</label>
+                                        <input type="text" class="form-control" id="cpfDeclarante" name="cpfDeclarante">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="grauParentescoDeclarante">Grau de Parentesco</label>
+                                        <input type="text" class="form-control" id="grauParentescoDeclarante" name="grauParentescoDeclarante">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="telefoneDeclarante">Telefone *</label>
+                                        <input type="tel" class="form-control" id="telefoneDeclarante" name="telefoneDeclarante" required>
+                                    </div>
+                                </fieldset>
+                            </div>
+
+                            <!-- PRESTADOR -->
+                            <div class="col-md-6">
+                                <fieldset class="dados-container">
+                                    <legend class="dados-titulo">PRESTADOR</legend>
+                                    <div class="form-group">
+                                        <label for="prestadorSelect">Prestador *</label>
+                                        <select class="form-select" id="prestadorSelect" name="prestador" required>
+                                            <option value="" selected disabled>Selecione o prestador</option>
+                                            <option value="CBSF BH CONTORNO">CBSF BH CONTORNO</option>
+                                            <option value="CBSF VILA VELHA">CBSF VILA VELHA</option>
+                                            <option value="CBSF HORTOLANDIA">CBSF HORTOLANDIA</option>
+                                            <option value="CBSF CABO DE SANTO AGOSTINHO">CBSF CABO DE SANTO AGOSTINHO</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="telefonePrestador">Telefone</label>
+                                        <input type="tel" class="form-control" id="telefonePrestador" name="telefonePrestador">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Tipo de Atendimento *</label>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="tipoAtendimento" id="tipoCompleto" value="Completo" checked>
+                                            <label class="form-check-label" for="tipoCompleto">Completo</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="tipoAtendimento" id="tipoTraslado" value="Somente Traslado">
+                                            <label class="form-check-label" for="tipoTraslado">Somente Traslado</label>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+
+                            <!-- OBSERVAÇÕES -->
+                            <div class="col-12">
+                                <fieldset class="dados-container">
+                                    <legend class="dados-titulo">OBSERVAÇÕES</legend>
+                                    <div class="form-group">
+                                        <textarea class="form-control" id="observacoes" name="observacoes" rows="3"></textarea>
+                                    </div>
+                                </fieldset>
+                            </div>
+                            <!-- BOTÃO ENVIAR -->
+                            <div class="col-12 text-center">
+                                <button type="submit" class="btn btn-primary px-4">Enviar para Fila</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Dashboard para N1 -->
+            <div class="card shadow mt-4">
+                <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+                    <h3>Dashboard</h3>
+                    <div class="d-flex" style="width: 50%;">
+                        <input type="text" id="searchInput" class="form-control me-2" placeholder="Buscar...">
+                        <select id="statusFilter" class="form-select me-2">
+                            <option value="todos">Todos</option>
+                            <option value="Pendente N2">Pendente N2</option>
+                            <option value="Em atendimento N2">Em atendimento</option>
+                            <option value="Recusado por N2">Recusado</option>
+                            <option value="Sem interação do N2">Sem interação</option>
+                        </select>
+                        <button id="exportExcelBtn" class="btn btn-success">
+                            <i class="bi bi-file-earmark-excel"></i> Exportar
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Inscrição</th>
+                                    <th>Titular</th>
+                                    <th>Falecido</th>
+                                    <th>Status</th>
+                                    <th>Enviado em</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboardTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela N2 - Fila de Atendimentos -->
+        <div id="n2Screen" class="hidden">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h3>Fila de Atendimentos (N2)</h3>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span id="pendingCount" class="badge bg-warning text-dark">0 pendentes</span>
+                        <button id="refreshQueueBtn" class="btn btn-sm btn-light">
+                            <i class="bi bi-arrow-clockwise"></i> Atualizar
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="emptyQueueMessage" class="text-center py-5" style="display: none;">
+                        <i class="bi bi-check-circle-fill text-success" style="font-size: 3rem;"></i>
+                        <h4 class="mt-3">Nenhum atendimento pendente</h4>
+                        <p>Todos os atendimentos foram processados.</p>
+                    </div>
+                    
+                    <div id="filaAtendimentos" class="grid-container">
+                        <!-- Os atendimentos serão inseridos aqui via JavaScript -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Dashboard para N2 -->
+            <div class="card shadow mt-4">
+                <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+                    <h3>Meus Atendimentos</h3>
+                    <button id="exportExcelBtnN2" class="btn btn-success">
+                        <i class="bi bi-file-earmark-excel"></i> Exportar
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Falecido</th>
+                                    <th>Titular</th>
+                                    <th>Status</th>
+                                    <th>Tempo</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="n2DashboardTable">
+                                <!-- Conteúdo será preenchido via JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de Recusa -->
+        <div class="modal fade" id="recusaModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header bg-danger text-white">
+                        <h5 class="modal-title">Confirmar Recusa</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Motivo da recusa *</label>
+                            <textarea id="motivoRecusa" class="form-control" rows="3" required></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" id="confirmarRecusa" class="btn btn-danger">Confirmar Recusa</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de Detalhes -->
+        <div class="modal fade" id="detalhesModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-xl">
+                <div class="modal-content">
+                    <div class="modal-header bg-primary text-white">
+                        <h5 class="modal-title">Detalhes Completo do Atendimento</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <!-- Conteúdo será preenchido via JavaScript -->
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal do Chat -->
+        <div class="modal fade" id="chatModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header bg-primary text-white">
+                        <h5 class="modal-title">Chat de Atendimento</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-0">
+                        <div class="chat-container">
+                            <div class="chat-header d-flex justify-content-between align-items-center p-3 border-bottom">
+                                <span id="chatAtendimentoId">Atendimento: #<span id="currentChatAtendimentoId"></span></span>
+                                <span class="badge bg-secondary" id="chatStatusBadge">Status</span>
+                            </div>
+                            <div class="chat-messages" id="chatMessages">
+                                <!-- Mensagens serão inseridas aqui -->
+                            </div>
+                            <div class="chat-input p-3 border-top">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="chatMessageInput" placeholder="Digite sua mensagem...">
+                                    <button class="btn btn-primary" id="sendMessageBtn">
+                                        <i class="bi bi-send-fill"></i>
+                                    </button>
+                                </div>
+                                <div class="mt-2">
+                                    <input type="file" id="chatImageInput" accept="image/*" style="display: none;">
+                                    <button class="btn btn-sm btn-outline-secondary" id="attachImageBtn">
+                                        <i class="bi bi-image"></i> Anexar Imagem
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botão flutuante do chat -->
+    <div class="position-fixed bottom-0 end-0 p-3">
+        <button id="openChatBtn" class="btn btn-primary rounded-circle shadow-lg" style="width: 60px; height: 60px;">
+            <i class="bi bi-chat-dots-fill" style="font-size: 1.5rem;"></i>
+            <span id="unreadMessagesBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display: none;">
+                0
+            </span>
+        </button>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
